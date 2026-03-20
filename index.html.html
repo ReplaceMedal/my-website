@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Terms & Language Stibo Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --skagerrak: #004F5F;
+  --ocean: #33727E;
+  --wave: #66959F;
+  --tide: #99B8BE;
+  --shore: #CCDBDF;
+  --storm: #00ABC1;
+  --gales: #33BBCD;
+  --wind: #66CCD9;
+  --breeze: #99DDE6;
+  --still: #CCEEF2;
+  --midnight: #37464F;
+  --dark: #5F6B72;
+  --twilight: #869095;
+  --fog: #AEB5B8;
+  --mist: #D6DADB;
+  --night-sun: #F9D452;
+  --lighthouse: #F05123;
+  --white: #ffffff;
+  --bg: #f4f7f8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--midnight);
+  overflow-x: hidden;
+}
+
+/* ─── STICKY NAV ─────────────────────────────────────── */
+.sticky-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(0,79,95,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--storm);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  transform: translateY(-100%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.sticky-nav.visible { transform: translateY(0); }
+.nav-logo {
+  font-family: 'Noto Serif Display', serif;
+  color: var(--white);
+  font-size: 14px;
+  letter-spacing: .5px;
+  opacity: .8;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--breeze);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--storm);
+  color: var(--white);
+  border-color: var(--storm);
+}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--skagerrak) 0%, #003342 40%, #001e28 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(0,171,193,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(249,212,82,.08) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,171,193,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,171,193,.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(0,171,193,.2);
+  border: 1px solid rgba(0,171,193,.4);
+  color: var(--storm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  animation: fadeInDown .8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif Display', serif;
+  font-size: clamp(42px, 7vw, 80px);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  animation: fadeInDown .8s .15s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--storm);
+}
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--breeze);
+  font-weight: 300;
+  margin-bottom: 48px;
+  animation: fadeInDown .8s .25s ease both;
+}
+
+/* Quick-jump buttons */
+.quick-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 56px;
+  animation: fadeInUp .8s .4s ease both;
+}
+.qjump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .25s;
+  cursor: pointer;
+}
+.qjump:hover {
+  background: var(--storm);
+  border-color: var(--storm);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,171,193,.35);
+}
+.qjump .icon { font-size: 16px; }
+
+/* Hero stat strip */
+.hero-stats {
+  display: flex;
+  gap: 1px;
+  border-radius: 14px;
+  overflow: hidden;
+  animation: fadeInUp .8s .55s ease both;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.hero-stat {
+  background: rgba(255,255,255,.06);
+  padding: 20px 32px;
+  text-align: center;
+  flex: 1;
+  min-width: 120px;
+}
+.hero-stat:first-child { background: rgba(0,171,193,.15); }
+.hero-stat .num {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 36px;
+  color: var(--storm);
+  display: block;
+}
+.hero-stat .lbl {
+  font-size: 12px;
+  color: var(--tide);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--wave);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--storm), transparent);
+}
+
+/* ─── TOC SECTION ──────────────────────────────────── */
+.section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+.section-full { padding: 72px 0; }
+
+.toc-section {
+  background: var(--white);
+  padding: 56px 40px;
+}
+.toc-inner { max-width: 1100px; margin: 0 auto; }
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--bg);
+  border: 1px solid var(--shore);
+  border-left: 4px solid var(--storm);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--midnight);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all .22s;
+}
+.toc-card:hover {
+  background: var(--still);
+  border-left-color: var(--skagerrak);
+  transform: translateX(4px);
+}
+.toc-card .toc-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--skagerrak);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── SECTION HEADERS ──────────────────────────────── */
+.sec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--storm);
+  margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Noto Serif Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--skagerrak);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.sec-body {
+  font-size: 16px;
+  color: var(--dark);
+  line-height: 1.7;
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+/* ─── STRATEGIC CONNECTION ─────────────────────────── */
+.connection-bg {
+  background: linear-gradient(180deg, #f4f7f8 0%, var(--still) 100%);
+}
+.connection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,79,95,.12);
+}
+.conn-col {
+  padding: 32px 28px;
+}
+.conn-col:nth-child(1) { background: var(--skagerrak); }
+.conn-col:nth-child(2) { background: var(--ocean); }
+.conn-col:nth-child(3) { background: var(--storm); }
+.conn-col h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.conn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: all .4s ease;
+}
+.conn-item.visible { opacity: 1; transform: translateX(0); }
+.conn-item::before {
+  content: '→';
+  color: var(--night-sun);
+  flex-shrink: 0;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ─── TERMS SECTION ────────────────────────────────── */
+.terms-bg { background: var(--white); }
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  align-items: center;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 30px;
+  border: 1.5px solid var(--shore);
+  background: transparent;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: inherit;
+}
+.filter-btn:hover { border-color: var(--storm); color: var(--storm); }
+.filter-btn.active {
+  background: var(--skagerrak);
+  border-color: var(--skagerrak);
+  color: var(--white);
+}
+.filter-btn.foundation-btn.active { background: var(--ocean); border-color: var(--ocean); }
+.filter-btn.advanced-btn.active { background: var(--storm); border-color: var(--storm); }
+
+.search-wrap {
+  position: relative;
+  margin-left: auto;
+}
+.search-wrap input {
+  padding: 8px 16px 8px 36px;
+  border: 1.5px solid var(--shore);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--midnight);
+  background: var(--bg);
+  width: 220px;
+  transition: all .2s;
+  outline: none;
+}
+.search-wrap input:focus {
+  border-color: var(--storm);
+  width: 280px;
+  background: var(--white);
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--twilight);
+  font-size: 14px;
+}
+
+.terms-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 2px solid var(--shore);
+  margin-bottom: 28px;
+}
+.terms-tab {
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--twilight);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .2s;
+}
+.terms-tab:hover { color: var(--ocean); }
+.terms-tab.active { color: var(--skagerrak); border-bottom-color: var(--storm); }
+
+/* ─── TERMS GRID ───────────────────────────────────── */
+.terms-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--shore);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.term-card {
+  background: var(--white);
+  border-bottom: 1px solid var(--shore);
+  cursor: pointer;
+  transition: background .18s;
+  opacity: 0;
+  transform: translateX(-10px);
+  position: relative;
+}
+.term-card:last-child { border-bottom: none; }
+.term-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.term-card:hover { background: #f7fbfc; }
+.term-card.expanded { background: var(--still); }
+.term-card.hidden { display: none; }
+
+.term-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* coloured left dot instead of border */
+.term-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.term-card[data-level="foundation"] .term-dot { background: var(--ocean); }
+.term-card[data-level="advanced"]   .term-dot { background: var(--storm); }
+
+.term-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--skagerrak);
+  line-height: 1.3;
+  flex: 1;
+}
+.term-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-foundation {
+  background: rgba(51,114,126,.12);
+  color: var(--ocean);
+}
+.badge-advanced {
+  background: rgba(0,171,193,.12);
+  color: var(--storm);
+}
+.expand-arrow {
+  color: var(--fog);
+  font-size: 11px;
+  transition: transform .2s, color .2s;
+  flex-shrink: 0;
+}
+.term-card:hover   .expand-arrow { color: var(--storm); }
+.term-card.expanded .expand-arrow { transform: rotate(180deg); color: var(--skagerrak); }
+
+.term-preview { display: none; }
+
+.term-tap-hint { display: none; }
+
+.term-expand {
+  display: none;
+  padding: 0 20px 16px 42px;
+}
+.term-card.expanded .term-expand { display: block; }
+.term-expand p {
+  font-size: 13.5px;
+  color: var(--midnight);
+  line-height: 1.72;
+  border-left: 3px solid var(--storm);
+  padding-left: 14px;
+  margin: 0;
+}
+
+
+
+/* ─── MISCONCEPTIONS ───────────────────────────────── */
+.misc-bg {
+  background: linear-gradient(135deg, #001e28 0%, var(--skagerrak) 60%, #002d38 100%);
+  padding: 72px 40px;
+}
+.misc-inner { max-width: 1100px; margin: 0 auto; }
+.misc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.misc-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all .25s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.misc-card.visible { opacity: 1; transform: translateY(0); }
+.misc-card:hover, .misc-card.flipped {
+  border-color: rgba(0,171,193,.5);
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+}
+.misc-myth {
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.myth-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(249,212,82,.18);
+  border: 1px solid rgba(249,212,82,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.myth-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--night-sun);
+  margin-bottom: 6px;
+}
+.myth-text {
+  font-size: 14px;
+  color: var(--white);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.misc-reality {
+  padding: 18px 24px;
+  background: rgba(0,171,193,.1);
+  border-top: 1px solid rgba(0,171,193,.2);
+  display: none;
+}
+.misc-card.flipped .misc-reality { display: block; }
+.reality-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--storm);
+  margin-bottom: 8px;
+}
+.reality-text {
+  font-size: 14px;
+  color: var(--breeze);
+  line-height: 1.65;
+}
+.misc-hint {
+  text-align: center;
+  color: var(--tide);
+  font-size: 13px;
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* ─── PITFALLS ─────────────────────────────────────── */
+.pitfalls-bg { background: var(--bg); }
+
+.pitfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pitfall-item {
+  background: var(--white);
+  border: 1px solid var(--shore);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all .25s;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+.pitfall-item.visible { opacity: 1; transform: translateX(0); }
+.pitfall-item:hover { border-color: var(--night-sun); }
+.pitfall-item.open { border-color: var(--skagerrak); }
+.pitfall-header {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pitfall-num {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--skagerrak);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pitfall-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--midnight);
+  flex: 1;
+}
+.pitfall-toggle {
+  color: var(--twilight);
+  font-size: 18px;
+  transition: transform .25s;
+}
+.pitfall-item.open .pitfall-toggle { transform: rotate(45deg); }
+.pitfall-body {
+  display: none;
+  padding: 0 24px 20px 72px;
+}
+.pitfall-item.open .pitfall-body { display: block; }
+.pitfall-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pitfall-hurt, .pitfall-fix {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pitfall-hurt {
+  background: rgba(249,212,82,.07);
+  border-left: 3px solid var(--night-sun);
+  color: var(--midnight);
+}
+.pitfall-fix {
+  background: rgba(0,171,193,.08);
+  border-left: 3px solid var(--storm);
+  color: var(--midnight);
+}
+.col-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hurt-label { color: #c8891a; }
+.fix-label { color: var(--storm); }
+
+/* ─── BEST PRACTICES ───────────────────────────────── */
+.practices-bg {
+  background: linear-gradient(135deg, var(--still) 0%, var(--white) 100%);
+}
+.practices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.practice-card {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--shore);
+  border-radius: 14px;
+  position: relative;
+  transition: all .25s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.practice-card.visible { opacity: 1; transform: translateY(0); }
+.practice-card:hover {
+  border-color: var(--storm);
+  box-shadow: 0 6px 24px rgba(0,171,193,.12);
+  transform: translateY(-3px);
+}
+.practice-num {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 48px;
+  color: var(--shore);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.practice-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--skagerrak);
+  margin-bottom: 8px;
+}
+.practice-text {
+  font-size: 14px;
+  color: var(--dark);
+  line-height: 1.65;
+}
+
+/* ─── STACK ────────────────────────────────────────── */
+.stack-bg { background: var(--white); }
+
+.stack-diagram {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,79,95,.15);
+}
+.stack-layer {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  opacity: 0;
+  transform: scaleX(.96);
+  transition: all .5s ease;
+}
+.stack-layer.visible { opacity: 1; transform: scaleX(1); }
+.layer-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+.layer-tag span {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 22px;
+  color: var(--white);
+  display: block;
+}
+.layer-content {
+  padding: 22px 28px;
+}
+.layer-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.layer-desc { font-size: 13px; line-height: 1.6; }
+
+.stack-layer:nth-child(5) { background: #1a2e35; }
+.stack-layer:nth-child(5) .layer-tag { background: rgba(0,0,0,.2); }
+.stack-layer:nth-child(5) .layer-content { color: var(--mist); }
+.stack-layer:nth-child(5) .layer-title { color: var(--white); }
+
+.stack-layer:nth-child(4) {
+  background: linear-gradient(135deg, var(--skagerrak), #006678);
+  border: 3px solid var(--storm);
+  position: relative;
+}
+.stack-layer:nth-child(4)::after {
+  content: '★ Stibo Systems';
+  position: absolute;
+  top: 12px; right: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--night-sun);
+  letter-spacing: .5px;
+}
+.stack-layer:nth-child(4) .layer-tag { background: rgba(0,0,0,.15); }
+.stack-layer:nth-child(4) .layer-content { color: var(--still); }
+.stack-layer:nth-child(4) .layer-title { color: var(--white); }
+
+.stack-layer:nth-child(3) { background: var(--ocean); }
+.stack-layer:nth-child(3) .layer-tag { background: rgba(0,0,0,.15); }
+.stack-layer:nth-child(3) .layer-content { color: var(--still); }
+.stack-layer:nth-child(3) .layer-title { color: var(--white); }
+
+.stack-layer:nth-child(2) { background: var(--midnight); }
+.stack-layer:nth-child(2) .layer-tag { background: rgba(0,0,0,.2); }
+.stack-layer:nth-child(2) .layer-content { color: var(--mist); }
+.stack-layer:nth-child(2) .layer-title { color: var(--white); }
+
+.stack-layer:nth-child(1) { background: #2a3840; }
+.stack-layer:nth-child(1) .layer-tag { background: rgba(0,0,0,.2); }
+.stack-layer:nth-child(1) .layer-content { color: var(--fog); }
+.stack-layer:nth-child(1) .layer-title { color: var(--mist); }
+
+/* ─── ACRONYMS ─────────────────────────────────────── */
+.acronym-bg {
+  background: linear-gradient(135deg, var(--still) 0%, #e8f5f7 100%);
+}
+.acronym-search-wrap {
+  position: relative;
+  max-width: 400px;
+  margin-bottom: 28px;
+}
+.acronym-search-wrap input {
+  width: 100%;
+  padding: 12px 20px 12px 42px;
+  border: 2px solid var(--shore);
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--midnight);
+  background: var(--white);
+  outline: none;
+  transition: border-color .2s;
+}
+.acronym-search-wrap input:focus { border-color: var(--storm); }
+.acronym-search-wrap .search-icon {
+  left: 16px; font-size: 16px;
+}
+
+.acronym-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.acronym-card {
+  background: var(--white);
+  border: 1px solid var(--shore);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: all .2s;
+  opacity: 0;
+  transform: scale(.95);
+}
+.acronym-card.visible { opacity: 1; transform: scale(1); }
+.acronym-card:hover {
+  border-color: var(--storm);
+  box-shadow: 0 4px 16px rgba(0,171,193,.12);
+}
+.acronym-card.hidden { display: none; }
+.acr-abbr {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 26px;
+  color: var(--skagerrak);
+  margin-bottom: 4px;
+}
+.acr-full {
+  font-size: 13px;
+  color: var(--dark);
+  line-height: 1.4;
+}
+
+/* ─── FOOTER ───────────────────────────────────────── */
+.footer {
+  background: var(--skagerrak);
+  color: var(--white);
+  text-align: center;
+  padding: 52px 40px;
+}
+.footer-tagline {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.footer-tagline em { color: var(--storm); font-style: italic; }
+.footer-sub { color: var(--tide); font-size: 14px; }
+.footer-link { color: var(--storm); text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+.footer-stripe {
+  display: flex;
+  height: 6px;
+  margin-bottom: 40px;
+}
+.footer-stripe div { flex: 1; }
+
+
+/* ─── STIBO LOGO ─────────────────────────────────────── */
+.stibo-logo-hero {
+  height: 36px;
+  width: auto;
+  margin-bottom: 28px;
+  opacity: 0.9;
+  animation: fadeInDown .8s ease both;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.stibo-logo-footer {
+  height: 30px;
+  width: auto;
+  margin-bottom: 28px;
+  opacity: 0.75;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── ANIMATIONS ───────────────────────────────────── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-8px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .6; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── PROGRESS BAR ─────────────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 56px; left: 0;
+  height: 3px;
+  background: var(--storm);
+  width: 0%;
+  z-index: 999;
+  transition: width .1s;
+}
+
+/* ─── BACK TO TOP ──────────────────────────────────── */
+.back-top {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--skagerrak);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,79,95,.4);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .3s;
+  z-index: 999;
+}
+.back-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.back-top:hover { background: var(--storm); }
+
+/* ─── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .connection-grid { grid-template-columns: 1fr; }
+  .misc-grid { grid-template-columns: 1fr; }
+  .pitfall-row { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stat { min-width: 100px; }
+  .stack-layer { grid-template-columns: 60px 1fr; }
+  .nav-links { display: none; }
+  .section { padding: 48px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- ── STICKY NAV ── -->
+<nav class="sticky-nav" id="stickyNav">
+  <span class="nav-logo">Stibo Systems · AI Cheat Sheet</span>
+  <div class="nav-links">
+    <a class="nav-link" href="#toc">Contents</a>
+    <a class="nav-link" href="#connection">MDM & AI</a>
+    <a class="nav-link" href="#ai-terms">AI Terms</a>
+    <a class="nav-link" href="#mdm-terms">MDM AI Terms</a>
+    <a class="nav-link" href="#misconceptions">Myths</a>
+    <a class="nav-link" href="#pitfalls">Risks</a>
+    <a class="nav-link" href="#practices">Best Practices</a>
+    <a class="nav-link" href="#stack">The Stack</a>
+    <a class="nav-link" href="#acronyms">Acronyms</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjMuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA1NDYuMiA4NC4xIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1NDYuMiA4NC4xOyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+Cgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9Cjwvc3R5bGU+CjxnPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTUzOC41LDYxLjRoLTEyLjd2Mi4yaDUuMnYxMy45aDIuM1Y2My42aDUuMlY2MS40eiBNNDk1LjQsNjEuNGgtMTEuN3YxNmgxMS44di0yLjFINDg2di00LjloOC40di0yLjFINDg2CgkJdi00LjdoOS40VjYxLjR6IE00NTAsNjEuNGgtMTEuN3YxNmgxMS44di0yLjFoLTkuNnYtNC45aDguNHYtMi4xaC04LjR2LTQuN2g5LjRWNjEuNHogTTM5Ny4xLDcxLjJsMy4xLTdsMy4xLDdIMzk3LjF6IE0zOTIuMiw3NwoJCWwtMC4yLDAuNGgyLjRsMS44LTQuMWg4LjFsMS44LDQuMWgyLjVsLTcuMi0xNmwtMC4xLTAuMmgtMkwzOTIuMiw3N3ogTTM1MS40LDcxLjJsMy4xLTdsMy4xLDdIMzUxLjR6IE0zNTMuNSw2MS4zbC03LjMsMTYuMWgyLjQKCQlsMS44LTQuMWg4LjFsMS44LDQuMWgyLjVsLTcuMi0xNmwtMC4xLTAuMkgzNTMuNXogTTMyNS41LDYxLjRoLTIuMnYxNmgyLjJWNjUuNWw1LjQsNy45bDUuNC04djExLjloMi4zdi0xNmgtMi4ybC01LjUsOC4yCgkJTDMyNS41LDYxLjR6IE0yOTMuOCw3MS4ybDMuMS03bDMuMSw3SDI5My44eiBNMjg4LjgsNzdsLTAuMiwwLjRoMi40bDEuOC00LjFoOC4xbDEuOCw0LjFoMi41bC03LjItMTZsLTAuMS0wLjJoLTJMMjg4LjgsNzd6CgkJIE0yNTUuOCw3MS4ybDMuMS03bDMuMSw3SDI1NS44eiBNMjU4LDYxLjNsLTcuMywxNi4xaDIuNGwxLjgtNC4xaDguMWwxLjgsNC4xaDIuNWwtNy4yLTE2bC0wLjEtMC4ySDI1OHogTTIzMi45LDYzLjZoMy40CgkJYzMuNiwwLDYuMSwyLjQsNi4xLDUuOWMwLDMuNC0yLjUsNS44LTYuMSw1LjhoLTMuNFY2My42eiBNMjM2LjIsNjEuNGgtNS42djE2aDUuNmM0LjksMCw4LjUtMy40LDguNS04CgkJQzI0NC43LDY0LjgsMjQxLjIsNjEuNCwyMzYuMiw2MS40IE0yMDQuNiw2My42YzIuMywwLDMuNywxLDMuNywyLjhjMCwxLjgtMS41LDIuOS0zLjcsMi45aC00LjV2LTUuN0gyMDQuNnogTTIwNC43LDYxLjRoLTYuOXYxNgoJCWgyLjN2LTZoNGw0LjQsNS45bDAuMSwwLjFoMi44bC00LjgtNi40YzIuNS0wLjYsNC0yLjMsNC00LjdDMjEwLjYsNjMuMywyMDguMyw2MS40LDIwNC43LDYxLjQgTTE4OS4zLDYxLjRoLTExLjd2MTZoMTEuOHYtMi4xCgkJaC05LjZ2LTQuOWg4LjR2LTIuMWgtOC40di00LjdoOS40VjYxLjR6IE0xNjkuNyw2MS40SDE1N3YyLjJoNS4ydjEzLjloMi4zVjYzLjZoNS4yVjYxLjR6IE0xMzksNzMuMmwtMS40LDEuN2wwLjIsMC4yCgkJYzEuOSwxLjcsNCwyLjUsNi41LDIuNWMzLjMsMCw1LjYtMS45LDUuNi00LjdjMC0yLjUtMS42LTMuOS01LjMtNC43Yy0zLjQtMC43LTQtMS41LTQtMi44YzAtMS4zLDEuMi0yLjMsMy0yLjMKCQljMS42LDAsMi45LDAuNSw0LjMsMS42bDAuMiwwLjJsMS4zLTEuOGwtMC4yLTAuMmMtMS43LTEuNC0zLjQtMi01LjYtMmMtMy4xLDAtNS40LDEuOS01LjQsNC41YzAsMi4xLDAuOSwzLjgsNS40LDQuOAoJCWMzLjIsMC43LDMuOCwxLjQsMy44LDIuN2MwLDEuNC0xLjMsMi40LTMuMiwyLjRjLTIsMC0zLjUtMC42LTUuMS0yLjFMMTM5LDczLjJ6IE0xMTkuNSw3MS4ybDMuMS03bDMuMSw3SDExOS41eiBNMTIxLjcsNjEuMwoJCWwtNy4zLDE2LjFoMi40bDEuOC00LjFoOC4xbDEuOCw0LjFoMi41bC03LjMtMTYuMUgxMjEuN3ogTTk0LjUsNjEuNGgtMi4ydjE2aDIuMlY2NS41bDUuNCw3LjlsNS40LTh2MTEuOWgyLjN2LTE2aC0yLjJsLTUuNSw4LjIKCQlMOTQuNSw2MS40eiBNNzEsNjYuN2g1LjN2LTUuM0g3MVY2Ni43eiBNNi45LDc3LjRoNjkuNHYtNS4zSDEyLjNWMTMuNEg3MXY0Mi43aDUuM1Y4SDYuOVY3Ny40eiBNMTI0LDM1LjZ2LTAuMQoJCWMwLTcuNC01LjctMTAuMy0xNC44LTEyLjNjLTUuNS0xLjItNi44LTItNi44LTMuOHYtMC4xYzAtMS40LDEuMy0yLjUsNC0yLjVjMy41LDAsNy41LDEuNCwxMS4xLDMuOWw1LjUtNy43CgkJYy00LjMtMy40LTkuNi01LjMtMTYuMy01LjNjLTkuNSwwLTE1LjMsNS4zLTE1LjMsMTIuN3YwLjFjMCw4LjEsNi41LDEwLjUsMTQuOSwxMi40YzUuNCwxLjIsNi43LDIuMSw2LjcsMy44djAuMQoJCWMwLDEuNy0xLjYsMi43LTQuNSwyLjdjLTQuNiwwLTguOS0xLjYtMTIuOC00LjdsLTYuMSw3LjNjNC45LDQuNCwxMS41LDYuNiwxOC41LDYuNkMxMTcuNiw0OC41LDEyNCw0My43LDEyNCwzNS42IE0xNDkuNCwxNy45CgkJaDExLjlWOC4yaC0zNC43djkuNmgxMS45djMwaDExVjE3Ljl6IE0xNjcuMyw0Ny44aDExVjguMmgtMTFWNDcuOHogTTIxMC42LDM1LjRjMCwyLjMtMS45LDMuNi01LjMsMy42aC04LjV2LTcuM2g4LjQKCQljMy43LDAsNS40LDEuNCw1LjQsMy42VjM1LjR6IE0yMDguOSwyMC42YzAsMi4zLTEuOSwzLjQtNS4yLDMuNGgtNi45di03aDcuMWMzLjMsMCw1LDEuMiw1LDMuNFYyMC42eiBNMjIxLjYsMzYuOXYtMC4xCgkJYzAtNS40LTMuMS04LjEtNy45LTkuN2MzLjUtMS41LDYuMS00LjIsNi4xLTguOHYtMC4xYzAtMi43LTEtNC44LTIuNS02LjRjLTIuMy0yLjMtNS44LTMuNi0xMC44LTMuNmgtMjAuM3YzOS42aDIwLjQKCQlDMjE2LDQ3LjgsMjIxLjYsNDMuNywyMjEuNiwzNi45IE0yNTYuMiwyOC4xYzAsNS43LTQsMTAuNi0xMC4xLDEwLjZjLTYsMC0xMC4xLTUtMTAuMS0xMC43di0wLjFjMC01LjcsNC0xMC42LDEwLTEwLjYKCQljNi4xLDAsMTAuMiw1LDEwLjIsMTAuN1YyOC4xeiBNMjY3LjQsMjh2LTAuMWMwLTExLjQtOS0yMC41LTIxLjMtMjAuNWMtMTIuMiwwLTIxLjQsOS4yLTIxLjQsMjAuNnYwLjFjMCwxMS40LDksMjAuNSwyMS4zLDIwLjUKCQlDMjU4LjMsNDguNiwyNjcuNCwzOS40LDI2Ny40LDI4IE0yODQuNSw2MS40aC0xMi43djIuMmg1LjJ2MTMuOWgyLjNWNjMuNmg1LjJWNjEuNHogTTMwOS4yLDM3LjV2LTAuMWMwLTUuOS0zLjktOS4zLTEzLjItMTEuMgoJCWMtOS40LTEuOS0xMS4yLTQuNC0xMS4yLTguM3YtMC4xYzAtNC4xLDMuOS03LjEsOS4zLTcuMWM0LjUsMCw4LjEsMS4zLDExLjYsNC40bDAuMiwwLjJsMi4zLTIuOGwtMC4yLTAuMgoJCWMtNC40LTMuNS04LjItNC45LTEzLjctNC45Yy03LjQsMC0xMyw0LjYtMTMsMTAuN3YwLjFjMCw2LjEsMy45LDkuNSwxMy41LDExLjRjOS4yLDEuOCwxMC45LDQuMywxMC45LDguMXYwLjFjMCw0LjQtNCw3LjUtOS43LDcuNQoJCWMtNS41LDAtOS40LTEuNi0xMy45LTUuOGwtMC4yLTAuMmwtMi4zLDIuN2wwLjIsMC4yYzQuOSw0LjQsOS45LDYuNCwxNi4xLDYuNEMzMDMuNyw0OC42LDMwOS4yLDQ0LjEsMzA5LjIsMzcuNSBNMzMzLjMsMzIuMgoJCUwzNTAuNSw4aC00LjNMMzMxLjYsMjlMMzE3LjEsOC4xTDMxNyw4aC00LjRsMTcuMiwyNC4ydjE1LjhoMy42VjMyLjJ6IE0zODIuMiwzNy41di0wLjFjMC01LjktMy45LTkuMy0xMy4yLTExLjIKCQljLTkuNC0xLjktMTEuMi00LjQtMTEuMi04LjN2LTAuMWMwLTQuMSwzLjktNy4xLDkuMy03LjFjNC41LDAsOC4xLDEuMywxMS42LDQuNGwwLjIsMC4ybDIuMy0yLjhsLTAuMi0wLjIKCQljLTQuNC0zLjUtOC4yLTQuOS0xMy43LTQuOWMtNy40LDAtMTMsNC42LTEzLDEwLjd2MC4xYzAsNi4xLDMuOSw5LjUsMTMuNSwxMS40YzkuMiwxLjgsMTAuOSw0LjMsMTAuOSw4LjF2MC4xYzAsNC40LTQsNy41LTkuNyw3LjUKCQljLTUuNSwwLTkuNC0xLjYtMTMuOS01LjhsLTAuMi0wLjJsLTIuMywyLjdsMC4yLDAuMmM0LjksNC40LDkuOSw2LjQsMTYuMSw2LjRDMzc2LjcsNDguNiwzODIuMiw0NC4xLDM4Mi4yLDM3LjUgTTM4Mi4zLDc3LjRoMS44CgkJdi0xNmgtMi4ydjExLjlsLTkuMy0xMS44bC0wLjEtMC4xaC0ydjE2aDIuMlY2NS4ybDkuNSwxMi4xTDM4Mi4zLDc3LjR6IE00MDQuOSwxMS4zaDEzLjdWOGgtMzF2My4zaDEzLjd2MzYuN2gzLjZWMTEuM3oKCQkgTTQyOC41LDYzLjNjLTEuOC0xLjUtMy41LTIuMS01LjktMi4xYy00LjUsMC04LDMuNi04LDguM2MwLDQuOSwzLjMsOC4zLDguMSw4LjNjMy4yLDAsNS40LTEuNSw2LjQtMi40bDAuMS0wLjF2LTYuNmgtNi45djIuMWg0LjcKCQl2My40Yy0xLjEsMC45LTIuNywxLjQtNC4yLDEuNGMtMy41LDAtNS45LTIuNS01LjktNi4yYzAtMy40LDIuNS02LjEsNS42LTYuMWMyLjMsMCwzLjUsMC44LDQuNSwxLjdsMC4yLDAuMmwxLjUtMS43TDQyOC41LDYzLjMKCQlMNDI4LjUsNjMuM3ogTTQyNi43LDQ4LjFoMjguOXYtMy4zaC0yNS40VjI5LjVoMjIuNnYtMy4zaC0yMi42VjExLjNoMjUuMVY4aC0yOC43VjQ4LjF6IE00NjYuNCw2OS42bC01LjUtOC4yaC0yLjJ2MTZoMi4yVjY1LjUKCQlsNS40LDcuOWw1LjQtOHYxMS45aDIuM3YtMTZoLTIuMkw0NjYuNCw2OS42eiBNNDk5LjQsNDguMWgzLjZWOGgtMy4yTDQ4NCwzMS4xTDQ2OC40LDhoLTMuMnY0MGgzLjRWMTQuNUw0ODQsMzYuOWwxNS40LTIyLjRWNDguMXoKCQkgTTUxNS40LDczLjNsLTkuMy0xMS44bC0wLjEtMC4xaC0ydjE2aDIuMlY2NS4ybDkuNSwxMi4xbDAuMSwwLjFoMS44di0xNmgtMi4yVjczLjN6IE01MTYuMywxOHYtMC4xYzAtNC4xLDMuOS03LjEsOS4zLTcuMQoJCWM0LjUsMCw4LjEsMS4zLDExLjYsNC40bDAuMiwwLjJsMi4zLTIuOGwtMC4yLTAuMmMtNC40LTMuNS04LjItNC45LTEzLjctNC45Yy03LjQsMC0xMyw0LjYtMTMsMTAuN3YwLjFjMCw2LjEsMy45LDkuNSwxMy41LDExLjQKCQljOS4yLDEuOCwxMC45LDQuMywxMC45LDguMXYwLjFjMCw0LjQtNCw3LjUtOS43LDcuNWMtNS41LDAtOS40LTEuNi0xMy45LTUuOGwtMC4yLTAuMmwtMi4zLDIuN2wwLjIsMC4yYzQuOSw0LjQsOS45LDYuNCwxNi4xLDYuNAoJCWM3LjksMCwxMy40LTQuNiwxMy40LTExLjF2LTAuMWMwLTUuOS0zLjktOS4zLTEzLjItMTEuMkM1MTguMSwyNC4zLDUxNi4zLDIxLjksNTE2LjMsMTgiLz4KPC9nPgo8L3N2Zz4K" alt="Stibo Systems" class="stibo-logo-hero">
+    <div class="hero-badge">Internal Use Only</div>
+    <h1>AI Terms &amp; Language<br><em>Cheat Sheet</em></h1>
+    <p class="hero-sub">For Sales Teams — speak AI with confidence</p>
+    <div class="quick-jumps">
+      <a class="qjump" href="#ai-terms"><span class="icon">📖</span> AI Terms</a>
+      <a class="qjump" href="#mdm-terms"><span class="icon">🗄️</span> MDM AI Terms</a>
+      <a class="qjump" href="#misconceptions"><span class="icon">💡</span> Myths vs Reality</a>
+      <a class="qjump" href="#pitfalls"><span class="icon">🚩</span> Risks</a>
+      <a class="qjump" href="#acronyms"><span class="icon">🔤</span> Acronyms</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num" data-target="40">0</span><span class="lbl">Terms Defined</span></div>
+      <div class="hero-stat"><span class="num" data-target="7">0</span><span class="lbl">Myth Busters</span></div>
+      <div class="hero-stat"><span class="num" data-target="7">0</span><span class="lbl">Risks</span></div>
+      <div class="hero-stat"><span class="num" data-target="17">0</span><span class="lbl">Acronyms</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll to explore</div>
+</section>
+
+<!-- ── TABLE OF CONTENTS ── -->
+<div class="toc-section" id="toc">
+  <div class="toc-inner">
+    <div class="sec-label">Navigation</div>
+    <div class="sec-title">What's inside</div>
+    <div class="toc-grid">
+      <a class="toc-card" href="#connection"><div class="toc-num">1</div>MDM &amp; AI — The Strategic Connection</a>
+      <a class="toc-card" href="#ai-terms"><div class="toc-num">2</div>AI Terminology — Foundation &amp; Advanced</a>
+      <a class="toc-card" href="#mdm-terms"><div class="toc-num">3</div>MDM Terminology for AI Conversations</a>
+      <a class="toc-card" href="#misconceptions"><div class="toc-num">4</div>Common Misconceptions — Myth vs. Reality</a>
+      <a class="toc-card" href="#pitfalls"><div class="toc-num">5</div>AI Implementation Risks &amp; MDM Fixes</a>
+      <a class="toc-card" href="#practices"><div class="toc-num">6</div>Best Practices for AI-Ready Data</a>
+      <a class="toc-card" href="#stack"><div class="toc-num">7</div>The AI Technology Stack — Where MDM Fits</a>
+      <a class="toc-card" href="#acronyms"><div class="toc-num">8</div>Quick-Reference Acronym Decoder</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 1: STRATEGIC CONNECTION ── -->
+<section id="connection" class="section-full connection-bg" style="padding: 72px 40px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="sec-label">Section 1</div>
+    <div class="sec-title">MDM &amp; AI — The Strategic Connection</div>
+    <div class="sec-body">Master Data Management is the foundation that makes enterprise AI trustworthy. Without governed, high-quality master data, AI models produce unreliable, biased, or non-compliant outputs. Stibo Systems closes the gap between raw data and AI-ready data.</div>
+    <div class="connection-grid">
+      <div class="conn-col">
+        <h3>MDM Provides</h3>
+        <div class="conn-item"><span>Single source of truth</span></div>
+        <div class="conn-item"><span>Golden records</span></div>
+        <div class="conn-item"><span>Data lineage &amp; provenance</span></div>
+        <div class="conn-item"><span>Governance &amp; stewardship</span></div>
+        <div class="conn-item"><span>Taxonomies &amp; reference data</span></div>
+      </div>
+      <div class="conn-col">
+        <h3>AI Requires</h3>
+        <div class="conn-item"><span>Accurate, complete input data</span></div>
+        <div class="conn-item"><span>Consistent entity definitions</span></div>
+        <div class="conn-item"><span>Traceable decisions</span></div>
+        <div class="conn-item"><span>Bias-free training data</span></div>
+        <div class="conn-item"><span>Structured classifications</span></div>
+      </div>
+      <div class="conn-col">
+        <h3>Stibo Systems Delivers</h3>
+        <div class="conn-item"><span>AI-powered data enrichment</span></div>
+        <div class="conn-item"><span>Automated entity resolution</span></div>
+        <div class="conn-item"><span>Agentic data stewardship</span></div>
+        <div class="conn-item"><span>Governed AI-ready data pipelines</span></div>
+        <div class="conn-item"><span>Compliance-ready lineage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: AI TERMS ── -->
+<section id="ai-terms" class="section terms-bg">
+  <div class="sec-label">Section 2</div>
+  <div class="sec-title">AI Terminology</div>
+  <div class="sec-body">Click any card to expand its full definition. Use filters to view by level, or search for a specific term.</div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all" data-target="ai-terms-grid">All</button>
+    <button class="filter-btn foundation-btn" data-filter="foundation" data-target="ai-terms-grid">Foundation</button>
+    <button class="filter-btn advanced-btn" data-filter="advanced" data-target="ai-terms-grid">Advanced</button>
+    <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search terms…" data-search="ai-terms-grid"></div>
+  </div>
+  <div class="terms-grid" id="ai-terms-grid">
+    <!-- cards injected by JS -->
+  </div>
+</section>
+
+<!-- ── SECTION 3: MDM TERMS ── -->
+<section id="mdm-terms" class="section" style="background:var(--bg);">
+  <div class="sec-label">Section 3</div>
+  <div class="sec-title">MDM Terminology for AI Conversations</div>
+  <div class="sec-body">The language your buyers and their IT teams use when evaluating MDM for AI. Know these to speak their language.</div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all" data-target="mdm-terms-grid">All</button>
+    <button class="filter-btn foundation-btn" data-filter="foundation" data-target="mdm-terms-grid">Foundation</button>
+    <button class="filter-btn advanced-btn" data-filter="advanced" data-target="mdm-terms-grid">Advanced</button>
+    <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search terms…" data-search="mdm-terms-grid"></div>
+  </div>
+  <div class="terms-grid" id="mdm-terms-grid"></div>
+</section>
+
+<!-- ── SECTION 4: MISCONCEPTIONS ── -->
+<section id="misconceptions" class="misc-bg">
+  <div class="misc-inner">
+    <div class="sec-label" style="color:var(--gales);">Section 4</div>
+    <div class="sec-title" style="color:var(--white);">Common Misconceptions</div>
+    <div class="sec-body" style="color:var(--tide);">Use these talking points to correct customer misconceptions and position Stibo Systems' MDM as the trusted data foundation for AI. <strong style="color:var(--storm);</strong></div>
+    <div class="misc-grid" id="misc-grid"></div>
+    <p class="misc-hint">👆 Tap each card to flip myth → reality</p>
+  </div>
+</section>
+
+<!-- ── SECTION 5: PITFALLS ── -->
+<section id="pitfalls" class="section pitfalls-bg">
+  <div class="sec-label">Section 5 — Risks</div>
+  <div class="sec-title">AI Implementation Pitfalls &amp; MDM Fixes</div>
+  <div class="sec-body">Help prospects identify where their AI projects are at risk — and position MDM as the solution. Click any pitfall to see the impact and fix.</div>
+  <div class="pitfall-list" id="pitfall-list"></div>
+</section>
+
+<!-- ── SECTION 6: BEST PRACTICES ── -->
+<section id="practices" class="section practices-bg">
+  <div class="sec-label">Section 6</div>
+  <div class="sec-title">Best Practices for AI-Ready Data</div>
+  <div class="sec-body">Seven principles for making sure your data is genuinely ready for AI — before you flip the switch.</div>
+  <div class="practices-grid" id="practices-grid"></div>
+</section>
+
+<!-- ── SECTION 7: STACK ── -->
+<section id="stack" class="section stack-bg">
+  <div class="sec-label">Section 7</div>
+  <div class="sec-title">The AI Technology Stack — Where MDM Fits</div>
+  <div class="sec-body">Five layers from raw data to AI agents. Every layer above Layer 2 depends on the quality of what MDM provides.</div>
+  <div class="stack-diagram">
+    <div class="stack-layer">
+      <div class="layer-tag"><span>5</span>Top</div>
+      <div class="layer-content">
+        <div class="layer-title">AI Agents &amp; Applications</div>
+        <div class="layer-desc">Autonomous agents (Agentic AI), GenAI tools, conversational agents, AI-powered apps. These are what end-users interact with.</div>
+      </div>
+    </div>
+    <div class="stack-layer">
+      <div class="layer-tag"><span>4</span></div>
+      <div class="layer-content">
+        <div class="layer-title">Orchestration &amp; Connectivity</div>
+        <div class="layer-desc">Model Context Protocol (MCP), Agent-to-Agent (A2A), APIs, RAG pipelines. Connects models to governed data and tools.</div>
+      </div>
+    </div>
+    <div class="stack-layer">
+      <div class="layer-tag"><span>3</span></div>
+      <div class="layer-content">
+        <div class="layer-title">AI Models — LLMs, SLMs, ML Models</div>
+        <div class="layer-desc">Foundation models and specialized models that learn from data and generate outputs. Quality is only as good as the data they're trained on.</div>
+      </div>
+    </div>
+    <div class="stack-layer">
+      <div class="layer-tag"><span>2</span></div>
+      <div class="layer-content">
+        <div class="layer-title">Master Data Management (MDM)</div>
+        <div class="layer-desc">Golden records, governance, lineage, taxonomy, stewardship. The trusted data layer that makes every layer above it reliable.</div>
+      </div>
+    </div>
+    <div class="stack-layer">
+      <div class="layer-tag"><span>1</span>Base</div>
+      <div class="layer-content">
+        <div class="layer-title">Source Systems &amp; Raw Data</div>
+        <div class="layer-desc">ERP, CRM, PIM, IoT, supplier portals, legacy systems. Raw data that MDM ingests, reconciles, and governs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 8: ACRONYMS ── -->
+<section id="acronyms" class="section acronym-bg">
+  <div class="sec-label">Section 8</div>
+  <div class="sec-title">Acronym Decoder</div>
+  <div class="sec-body">Every acronym you'll encounter in an AI + MDM conversation, decoded in plain English.</div>
+  <div class="acronym-search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="acronymSearch" placeholder="Type to filter acronyms…">
+  </div>
+  <div class="acronym-grid" id="acronym-grid"></div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-stripe">
+    <div style="background:var(--skagerrak)"></div>
+    <div style="background:var(--ocean)"></div>
+    <div style="background:var(--storm)"></div>
+    <div style="background:var(--gales)"></div>
+    <div style="background:var(--night-sun)"></div>
+    <div style="background:var(--lighthouse)"></div>
+  </div>
+  <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjMuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA1NDYuMiA4NC4xIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1NDYuMiA4NC4xOyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+Cgkuc3Qwe2ZpbGw6I0ZGRkZGRjt9Cjwvc3R5bGU+CjxnPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTUzOC41LDYxLjRoLTEyLjd2Mi4yaDUuMnYxMy45aDIuM1Y2My42aDUuMlY2MS40eiBNNDk1LjQsNjEuNGgtMTEuN3YxNmgxMS44di0yLjFINDg2di00LjloOC40di0yLjFINDg2CgkJdi00LjdoOS40VjYxLjR6IE00NTAsNjEuNGgtMTEuN3YxNmgxMS44di0yLjFoLTkuNnYtNC45aDguNHYtMi4xaC04LjR2LTQuN2g5LjRWNjEuNHogTTM5Ny4xLDcxLjJsMy4xLTdsMy4xLDdIMzk3LjF6IE0zOTIuMiw3NwoJCWwtMC4yLDAuNGgyLjRsMS44LTQuMWg4LjFsMS44LDQuMWgyLjVsLTcuMi0xNmwtMC4xLTAuMmgtMkwzOTIuMiw3N3ogTTM1MS40LDcxLjJsMy4xLTdsMy4xLDdIMzUxLjR6IE0zNTMuNSw2MS4zbC03LjMsMTYuMWgyLjQKCQlsMS44LTQuMWg4LjFsMS44LDQuMWgyLjVsLTcuMi0xNmwtMC4xLTAuMkgzNTMuNXogTTMyNS41LDYxLjRoLTIuMnYxNmgyLjJWNjUuNWw1LjQsNy45bDUuNC04djExLjloMi4zdi0xNmgtMi4ybC01LjUsOC4yCgkJTDMyNS41LDYxLjR6IE0yOTMuOCw3MS4ybDMuMS03bDMuMSw3SDI5My44eiBNMjg4LjgsNzdsLTAuMiwwLjRoMi40bDEuOC00LjFoOC4xbDEuOCw0LjFoMi41bC03LjItMTZsLTAuMS0wLjJoLTJMMjg4LjgsNzd6CgkJIE0yNTUuOCw3MS4ybDMuMS03bDMuMSw3SDI1NS44eiBNMjU4LDYxLjNsLTcuMywxNi4xaDIuNGwxLjgtNC4xaDguMWwxLjgsNC4xaDIuNWwtNy4yLTE2bC0wLjEtMC4ySDI1OHogTTIzMi45LDYzLjZoMy40CgkJYzMuNiwwLDYuMSwyLjQsNi4xLDUuOWMwLDMuNC0yLjUsNS44LTYuMSw1LjhoLTMuNFY2My42eiBNMjM2LjIsNjEuNGgtNS42djE2aDUuNmM0LjksMCw4LjUtMy40LDguNS04CgkJQzI0NC43LDY0LjgsMjQxLjIsNjEuNCwyMzYuMiw2MS40IE0yMDQuNiw2My42YzIuMywwLDMuNywxLDMuNywyLjhjMCwxLjgtMS41LDIuOS0zLjcsMi45aC00LjV2LTUuN0gyMDQuNnogTTIwNC43LDYxLjRoLTYuOXYxNgoJCWgyLjN2LTZoNGw0LjQsNS45bDAuMSwwLjFoMi44bC00LjgtNi40YzIuNS0wLjYsNC0yLjMsNC00LjdDMjEwLjYsNjMuMywyMDguMyw2MS40LDIwNC43LDYxLjQgTTE4OS4zLDYxLjRoLTExLjd2MTZoMTEuOHYtMi4xCgkJaC05LjZ2LTQuOWg4LjR2LTIuMWgtOC40di00LjdoOS40VjYxLjR6IE0xNjkuNyw2MS40SDE1N3YyLjJoNS4ydjEzLjloMi4zVjYzLjZoNS4yVjYxLjR6IE0xMzksNzMuMmwtMS40LDEuN2wwLjIsMC4yCgkJYzEuOSwxLjcsNCwyLjUsNi41LDIuNWMzLjMsMCw1LjYtMS45LDUuNi00LjdjMC0yLjUtMS42LTMuOS01LjMtNC43Yy0zLjQtMC43LTQtMS41LTQtMi44YzAtMS4zLDEuMi0yLjMsMy0yLjMKCQljMS42LDAsMi45LDAuNSw0LjMsMS42bDAuMiwwLjJsMS4zLTEuOGwtMC4yLTAuMmMtMS43LTEuNC0zLjQtMi01LjYtMmMtMy4xLDAtNS40LDEuOS01LjQsNC41YzAsMi4xLDAuOSwzLjgsNS40LDQuOAoJCWMzLjIsMC43LDMuOCwxLjQsMy44LDIuN2MwLDEuNC0xLjMsMi40LTMuMiwyLjRjLTIsMC0zLjUtMC42LTUuMS0yLjFMMTM5LDczLjJ6IE0xMTkuNSw3MS4ybDMuMS03bDMuMSw3SDExOS41eiBNMTIxLjcsNjEuMwoJCWwtNy4zLDE2LjFoMi40bDEuOC00LjFoOC4xbDEuOCw0LjFoMi41bC03LjMtMTYuMUgxMjEuN3ogTTk0LjUsNjEuNGgtMi4ydjE2aDIuMlY2NS41bDUuNCw3LjlsNS40LTh2MTEuOWgyLjN2LTE2aC0yLjJsLTUuNSw4LjIKCQlMOTQuNSw2MS40eiBNNzEsNjYuN2g1LjN2LTUuM0g3MVY2Ni43eiBNNi45LDc3LjRoNjkuNHYtNS4zSDEyLjNWMTMuNEg3MXY0Mi43aDUuM1Y4SDYuOVY3Ny40eiBNMTI0LDM1LjZ2LTAuMQoJCWMwLTcuNC01LjctMTAuMy0xNC44LTEyLjNjLTUuNS0xLjItNi44LTItNi44LTMuOHYtMC4xYzAtMS40LDEuMy0yLjUsNC0yLjVjMy41LDAsNy41LDEuNCwxMS4xLDMuOWw1LjUtNy43CgkJYy00LjMtMy40LTkuNi01LjMtMTYuMy01LjNjLTkuNSwwLTE1LjMsNS4zLTE1LjMsMTIuN3YwLjFjMCw4LjEsNi41LDEwLjUsMTQuOSwxMi40YzUuNCwxLjIsNi43LDIuMSw2LjcsMy44djAuMQoJCWMwLDEuNy0xLjYsMi43LTQuNSwyLjdjLTQuNiwwLTguOS0xLjYtMTIuOC00LjdsLTYuMSw3LjNjNC45LDQuNCwxMS41LDYuNiwxOC41LDYuNkMxMTcuNiw0OC41LDEyNCw0My43LDEyNCwzNS42IE0xNDkuNCwxNy45CgkJaDExLjlWOC4yaC0zNC43djkuNmgxMS45djMwaDExVjE3Ljl6IE0xNjcuMyw0Ny44aDExVjguMmgtMTFWNDcuOHogTTIxMC42LDM1LjRjMCwyLjMtMS45LDMuNi01LjMsMy42aC04LjV2LTcuM2g4LjQKCQljMy43LDAsNS40LDEuNCw1LjQsMy42VjM1LjR6IE0yMDguOSwyMC42YzAsMi4zLTEuOSwzLjQtNS4yLDMuNGgtNi45di03aDcuMWMzLjMsMCw1LDEuMiw1LDMuNFYyMC42eiBNMjIxLjYsMzYuOXYtMC4xCgkJYzAtNS40LTMuMS04LjEtNy45LTkuN2MzLjUtMS41LDYuMS00LjIsNi4xLTguOHYtMC4xYzAtMi43LTEtNC44LTIuNS02LjRjLTIuMy0yLjMtNS44LTMuNi0xMC44LTMuNmgtMjAuM3YzOS42aDIwLjQKCQlDMjE2LDQ3LjgsMjIxLjYsNDMuNywyMjEuNiwzNi45IE0yNTYuMiwyOC4xYzAsNS43LTQsMTAuNi0xMC4xLDEwLjZjLTYsMC0xMC4xLTUtMTAuMS0xMC43di0wLjFjMC01LjcsNC0xMC42LDEwLTEwLjYKCQljNi4xLDAsMTAuMiw1LDEwLjIsMTAuN1YyOC4xeiBNMjY3LjQsMjh2LTAuMWMwLTExLjQtOS0yMC41LTIxLjMtMjAuNWMtMTIuMiwwLTIxLjQsOS4yLTIxLjQsMjAuNnYwLjFjMCwxMS40LDksMjAuNSwyMS4zLDIwLjUKCQlDMjU4LjMsNDguNiwyNjcuNCwzOS40LDI2Ny40LDI4IE0yODQuNSw2MS40aC0xMi43djIuMmg1LjJ2MTMuOWgyLjNWNjMuNmg1LjJWNjEuNHogTTMwOS4yLDM3LjV2LTAuMWMwLTUuOS0zLjktOS4zLTEzLjItMTEuMgoJCWMtOS40LTEuOS0xMS4yLTQuNC0xMS4yLTguM3YtMC4xYzAtNC4xLDMuOS03LjEsOS4zLTcuMWM0LjUsMCw4LjEsMS4zLDExLjYsNC40bDAuMiwwLjJsMi4zLTIuOGwtMC4yLTAuMgoJCWMtNC40LTMuNS04LjItNC45LTEzLjctNC45Yy03LjQsMC0xMyw0LjYtMTMsMTAuN3YwLjFjMCw2LjEsMy45LDkuNSwxMy41LDExLjRjOS4yLDEuOCwxMC45LDQuMywxMC45LDguMXYwLjFjMCw0LjQtNCw3LjUtOS43LDcuNQoJCWMtNS41LDAtOS40LTEuNi0xMy45LTUuOGwtMC4yLTAuMmwtMi4zLDIuN2wwLjIsMC4yYzQuOSw0LjQsOS45LDYuNCwxNi4xLDYuNEMzMDMuNyw0OC42LDMwOS4yLDQ0LjEsMzA5LjIsMzcuNSBNMzMzLjMsMzIuMgoJCUwzNTAuNSw4aC00LjNMMzMxLjYsMjlMMzE3LjEsOC4xTDMxNyw4aC00LjRsMTcuMiwyNC4ydjE1LjhoMy42VjMyLjJ6IE0zODIuMiwzNy41di0wLjFjMC01LjktMy45LTkuMy0xMy4yLTExLjIKCQljLTkuNC0xLjktMTEuMi00LjQtMTEuMi04LjN2LTAuMWMwLTQuMSwzLjktNy4xLDkuMy03LjFjNC41LDAsOC4xLDEuMywxMS42LDQuNGwwLjIsMC4ybDIuMy0yLjhsLTAuMi0wLjIKCQljLTQuNC0zLjUtOC4yLTQuOS0xMy43LTQuOWMtNy40LDAtMTMsNC42LTEzLDEwLjd2MC4xYzAsNi4xLDMuOSw5LjUsMTMuNSwxMS40YzkuMiwxLjgsMTAuOSw0LjMsMTAuOSw4LjF2MC4xYzAsNC40LTQsNy41LTkuNyw3LjUKCQljLTUuNSwwLTkuNC0xLjYtMTMuOS01LjhsLTAuMi0wLjJsLTIuMywyLjdsMC4yLDAuMmM0LjksNC40LDkuOSw2LjQsMTYuMSw2LjRDMzc2LjcsNDguNiwzODIuMiw0NC4xLDM4Mi4yLDM3LjUgTTM4Mi4zLDc3LjRoMS44CgkJdi0xNmgtMi4ydjExLjlsLTkuMy0xMS44bC0wLjEtMC4xaC0ydjE2aDIuMlY2NS4ybDkuNSwxMi4xTDM4Mi4zLDc3LjR6IE00MDQuOSwxMS4zaDEzLjdWOGgtMzF2My4zaDEzLjd2MzYuN2gzLjZWMTEuM3oKCQkgTTQyOC41LDYzLjNjLTEuOC0xLjUtMy41LTIuMS01LjktMi4xYy00LjUsMC04LDMuNi04LDguM2MwLDQuOSwzLjMsOC4zLDguMSw4LjNjMy4yLDAsNS40LTEuNSw2LjQtMi40bDAuMS0wLjF2LTYuNmgtNi45djIuMWg0LjcKCQl2My40Yy0xLjEsMC45LTIuNywxLjQtNC4yLDEuNGMtMy41LDAtNS45LTIuNS01LjktNi4yYzAtMy40LDIuNS02LjEsNS42LTYuMWMyLjMsMCwzLjUsMC44LDQuNSwxLjdsMC4yLDAuMmwxLjUtMS43TDQyOC41LDYzLjMKCQlMNDI4LjUsNjMuM3ogTTQyNi43LDQ4LjFoMjguOXYtMy4zaC0yNS40VjI5LjVoMjIuNnYtMy4zaC0yMi42VjExLjNoMjUuMVY4aC0yOC43VjQ4LjF6IE00NjYuNCw2OS42bC01LjUtOC4yaC0yLjJ2MTZoMi4yVjY1LjUKCQlsNS40LDcuOWw1LjQtOHYxMS45aDIuM3YtMTZoLTIuMkw0NjYuNCw2OS42eiBNNDk5LjQsNDguMWgzLjZWOGgtMy4yTDQ4NCwzMS4xTDQ2OC40LDhoLTMuMnY0MGgzLjRWMTQuNUw0ODQsMzYuOWwxNS40LTIyLjRWNDguMXoKCQkgTTUxNS40LDczLjNsLTkuMy0xMS44bC0wLjEtMC4xaC0ydjE2aDIuMlY2NS4ybDkuNSwxMi4xbDAuMSwwLjFoMS44di0xNmgtMi4yVjczLjN6IE01MTYuMywxOHYtMC4xYzAtNC4xLDMuOS03LjEsOS4zLTcuMQoJCWM0LjUsMCw4LjEsMS4zLDExLjYsNC40bDAuMiwwLjJsMi4zLTIuOGwtMC4yLTAuMmMtNC40LTMuNS04LjItNC45LTEzLjctNC45Yy03LjQsMC0xMyw0LjYtMTMsMTAuN3YwLjFjMCw2LjEsMy45LDkuNSwxMy41LDExLjQKCQljOS4yLDEuOCwxMC45LDQuMywxMC45LDguMXYwLjFjMCw0LjQtNCw3LjUtOS43LDcuNWMtNS41LDAtOS40LTEuNi0xMy45LTUuOGwtMC4yLTAuMmwtMi4zLDIuN2wwLjIsMC4yYzQuOSw0LjQsOS45LDYuNCwxNi4xLDYuNAoJCWM3LjksMCwxMy40LTQuNiwxMy40LTExLjF2LTAuMWMwLTUuOS0zLjktOS4zLTEzLjItMTEuMkM1MTguMSwyNC4zLDUxNi4zLDIxLjksNTE2LjMsMTgiLz4KPC9nPgo8L3N2Zz4K" alt="Stibo Systems" class="stibo-logo-footer">
+  <div class="footer-tagline">Better Data. <em>Better Business.</em> Better World.</div>
+  <div class="footer-sub">Stibo Systems · <a class="footer-link" href="https://stibosystems.com" target="_blank">stibosystems.com</a> · Internal Use Only</div>
+</footer>
+
+<!-- ── BACK TO TOP ── -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ══ DATA ══════════════════════════════════════════════════════════
+
+const aiTermsData = [
+  { term: "AI (Artificial Intelligence)", level: "foundation", def: "Software that can act intelligently. Helping teams make decisions, solve problems, or complete tasks, often faster and more accurately than manual approaches." },
+  { term: "Machine Learning (ML)", level: "foundation", def: "A branch of AI that trains algorithms to learn patterns from data and improve predictions over time without being explicitly programmed for each scenario." },
+  { term: "Deep Learning (DL)", level: "advanced", def: "A subset of ML using multi-layered neural networks to model complex patterns. Powers image recognition, language models, and anomaly detection in large datasets." },
+  { term: "Large Language Model (LLM)", level: "foundation", def: "An AI model trained on massive volumes of text to understand and generate human-like language. Examples: GPT-4, Claude, Gemini. Underpins many GenAI tools." },
+  { term: "Small Language Model (SLM)", level: "advanced", def: "A compact LLM designed for efficiency and deployment in constrained environments. Often fine-tuned for specific domains (e.g. product data)." },
+  { term: "Generative AI (GenAI)", level: "foundation", def: "AI that creates new content (text, images, code) based on prompts. Useful for drafting product descriptions, data enrichment suggestions, and Q&A over data catalogs." },
+  { term: "Natural Language Processing (NLP)", level: "foundation", def: "The field of AI that enables computers to understand, interpret, and generate human language. This is the foundation of chatbots, search, and data classification." },
+  { term: "Algorithm", level: "foundation", def: "A defined set of rules or instructions that a computer follows to solve a problem or make a decision. The blueprint behind every AI model." },
+  { term: "AI Model", level: "foundation", def: "A mathematical structure trained on data to make predictions or classifications. Think of it as a specialised decision-making engine. Not the same as an AI tool or ChatGPT." },
+  { term: "AI Tool / AI Application", level: "foundation", def: "A user-facing product built on one or more AI models. Examples: Stibo Systems' AI-powered data enrichment, a chatbot, an anomaly detection dashboard." },
+  { term: "Prompt / Prompt Engineering", level: "foundation", def: "The input (question, instruction, context) given to an application, such as ChatGPT. Prompt engineering is the art of crafting inputs to get accurate, consistent outputs." },
+  { term: "Hallucination", level: "foundation", def: "When an AI model generates plausible-sounding but factually incorrect output. Reliable, governed master data dramatically reduces hallucination risk." },
+  { term: "RAG (Retrieval-Augmented Generation)", level: "advanced", def: "A technique that retrieves relevant chunks from external data sources (like an MDM repository) and injects them into the prompt as context, grounding the LLM's response in authoritative data and reducing hallucinations." },
+  { term: "Fine-Tuning", level: "advanced", def: "Training an existing AI model on domain-specific data to improve its accuracy for a particular task (e.g. fine-tuning an LLM on product taxonomy data)." },
+  { term: "Embeddings / Vector Database", level: "advanced", def: "Numerical representations of data (text, images) that allow AI to find semantic similarities. Used in MDM for fuzzy matching, entity resolution, and smart search." },
+  { term: "AI-Ready Data", level: "foundation", def: "Data that has been cleaned, standardised, enriched, and governed so it can be reliably consumed by AI systems without introducing bias or errors." },
+  { term: "Training Data", level: "foundation", def: "The dataset used to train a model. In MDM, the quality of training data directly determines whether AI outputs are trustworthy or problematic." },
+  { term: "Inference", level: "advanced", def: "The process of a trained AI model generating a prediction or output on new data. Accuracy of inference depends heavily on data quality." },
+  { term: "Bias (AI)", level: "foundation", def: "Systematic errors in AI outputs caused by skewed, incomplete, or unrepresentative training data. Governed MDM reduces bias at the source." },
+  { term: "Explainability / XAI", level: "advanced", def: "The ability to understand and explain why an AI model made a specific decision. Critical for compliance, auditability, and stakeholder trust." },
+  { term: "Agentic AI / AI Agent", level: "advanced", def: "An autonomous AI system that can plan, reason, and take multi-step actions to achieve a goal, often orchestrating tools, data, and other agents without constant human input." },
+  { term: "Multi-Agent System", level: "advanced", def: "A network of AI agents that collaborate, hand off tasks, and share context to solve complex workflows." },
+  { term: "Model Context Protocol (MCP)", level: "advanced", def: "An open standard that connects AI agents/apps to tools, databases, and workflows. This is sometimes called the 'USB-C for AI'. Enables agents to access data from various sources, including MDM." },
+  { term: "Agent-to-Agent Protocol (A2A)", level: "advanced", def: "A standard for AI agents to communicate with each other, handling capability discovery, task handoff, and streaming updates across agent networks." },
+  { term: "Agentic Commerce Protocol (ACP)", level: "advanced", def: "A standard enabling AI agents to perform checkout and commercial transactions autonomously, with the merchant retaining merchant-of-record status." },
+  { term: "Conversational AI / Chatbot", level: "foundation", def: "AI that interacts with users through natural language dialogue. In MDM contexts, used for data Q&A, stewardship workflows, and self-service data queries." },
+  { term: "Computer Vision", level: "advanced", def: "AI that interprets and generates images and video. In MDM, used for automated product image tagging, quality inspection, and packaging data extraction." },
+  { term: "API (Application Programming Interface)", level: "foundation", def: "A connector that allows different software systems to communicate. AI tools integrate with MDM platforms via APIs to exchange data." },
+];
+
+const mdmTermsData = [
+  { term: "Data Lineage", level: "foundation", def: "A traceable map of where data originated, how it has been transformed, and where it flows." },
+  { term: "Data Mesh", level: "advanced", def: "An architectural approach that distributes data ownership to domain teams while maintaining central governance standards — increasingly used alongside MDM." },
+  { term: "Data Fabric", level: "advanced", def: "A term coined by Gartner, for a unified architecture that provides consistent data access across environments (cloud, on-prem, hybrid). Enables AI models to consume governed MDM data anywhere." },
+  { term: "Hierarchy Management", level: "advanced", def: "MDM capability to model and maintain complex parent-child relationships between entities (product categories, org structures, geographic regions). This is vital for AI aggregation, where accurate hierarchies ensure that AI models roll up, summarise, and analyse data at the correct levels." },
+  { term: "Data Taxonomy / Ontology", level: "advanced", def: "Structured classification schemes that categorise and relate data concepts. AI models trained on well-defined taxonomies produce more accurate, consistent outputs." },
+  { term: "Survivorship Rules", level: "advanced", def: "The logic used during record merging to decide which attribute value 'survives' into the golden record (e.g. most recent, most complete, most trusted source)." },
+  { term: "Match & Merge", level: "foundation", def: "The MDM process of comparing records using scoring algorithms to identify duplicates and consolidate them into a golden record." },
+  { term: "Reference Data Management", level: "foundation", def: "Management of standardised lookup tables (country codes, currencies, product categories, units of measure) that provide consistent context across master data." },
+  { term: "Data Provenance", level: "advanced", def: "The documented history of how a piece of data was created, sourced, and modified. Supports regulatory compliance, audit trails, and explainability requirements." },
+  { term: "Digital Twin", level: "advanced", def: "A virtual, real-time data model of a physical entity (product, asset, facility). Powered by governed MDM data and increasingly integrated with AI-driven simulation." },
+  { term: "Semantic Layer", level: "advanced", def: "An abstraction layer that translates raw data into business-friendly terms and relationships. Allows AI queries to work with governed, meaningful data." },
+  { term: "Interoperability", level: "foundation", def: "The ability of different systems and data formats to work together seamlessly. MDM ensures data standards that support AI tool interoperability across the enterprise." },
+];
+
+const misconceptionsData = [
+  { myth: "AI is sentient and understands context like humans", reality: "AI identifies statistical patterns in data. It has no consciousness, emotions, or true understanding. It reflects what's in the data, not intent." },
+  { myth: "More data always improves AI", reality: "Data quality and relevance matter far more than volume. When an LLM is prompted using inconsistent or poor-quality master data it can generate confident but incorrect outputs." },
+  { myth: "AI is always objective and unbiased", reality: "AI inherits the biases present in its training data. Governed MDM is the best defence against biased, non-compliant AI outputs." },
+  { myth: "A chatbot IS an AI agent", reality: "A chatbot is a form of AI agent. It plans, responds and adapts within a conversation to prompts. The more meaningful distinction is between a conversational agent (a chatbot that responds to user prompts in real time) and an autonomous background agent (which operates without ongoing human input, executing multi-step tasks such as identifying and resolving MDM data quality issues, triggering workflows, or updating records based on assigned goals). These two types have very different capability and data requirements." },
+  { myth: "An LLM is the same as ChatGPT", reality: "ChatGPT is a product built on an LLM (GPT-4 or similar). An LLM is the underlying model type. Many LLMs exist; ChatGPT is one application of one." },
+  { myth: "MCP Server is an agent", reality: "MCP (Model Context Protocol) is a connectivity standard, like a data plug. It enables agents to access tools and data but is not an agent itself." },
+  { myth: "AI cannot produce false information", reality: "AI can 'hallucinate' generating plausible but incorrect outputs, especially when source data is incomplete or inconsistent. MDM reduces this risk." },
+];
+
+const pitfallsData = [
+  { name: "Poor Data Quality", hurt: "Biased predictions, failed AI projects, compliance violations, and customer-facing errors", fix: "MDM enforces quality rules, deduplication, and validation at the source before data reaches AI" },
+  { name: "Siloed Data", hurt: "AI models see partial views of reality, leading to contradictory outputs and missed insights", fix: "MDM creates a unified golden record accessible across all systems and AI pipelines" },
+  { name: "No Data Governance", hurt: "Untraceable decisions, audit failures, regulatory risk, and inability to explain AI outputs", fix: "MDM builds lineage, stewardship workflows, and governance policies AI can inherit" },
+  { name: "Inconsistent Taxonomies", hurt: "AI misclassifies products, segments customers incorrectly, and fails cross-system queries", fix: "MDM maintains canonical taxonomies and reference data that AI models train and infer against" },
+  { name: "Overestimating AI Capabilities", hurt: "Projects fail when AI is expected to compensate for bad data or undefined use cases", fix: "Define clear objectives. AI augments governed data - it cannot fix what MDM must address first" },
+  { name: "Legacy Infrastructure", hurt: "Real-time AI applications can't run on batch-only or fragmented data pipelines", fix: "Modern MDM SaaS provides real-time APIs, event streaming, and cloud-native scalability, increasing utalizing DaaS, for AI workloads." },
+  { name: "Lack of Change Management", hurt: "AI adoption stalls due to low trust, unclear ownership, or skills gaps in data teams", fix: "Frame AI projects around data trust. Empower stewards. Stibo Systems' Platform surfaces AI as a stewardship assistant, not a replacement" },
+];
+
+const practicesData = [
+  { title: "Establish Governance First", text: "Define ownership, roles, and data standards before deploying AI. Governance is the foundation, not an afterthought." },
+  { title: "Invest in Data Literacy", text: "Train sales, ops, and IT teams to understand what AI-ready data means and why MDM enables it." },
+  { title: "Break Down Silos", text: "Integrate MDM as the central hub connecting CRM, ERP, PIM, and analytics platforms so AI always draws from one governed source." },
+  { title: "Audit & Monitor Continuously", text: "Use automated data quality monitoring and alerting. AI performance degrades as data drifts - MDM keeps it anchored." },
+  { title: "Apply Survivorship Rules", text: "Define clear logic for how conflicting data is resolved into golden records. This shapes what AI 'believes' to be true." },
+  { title: "Enrich Before You Train", text: "Use MDM-governed enrichment pipelines to add missing attributes, classifications, and relationships before exposing data to ML models." },
+  { title: "Maintain Lineage & Explainability", text: "Ensure every AI-influenced decision can be traced back to its source data. MDM lineage provides the audit trail regulators and stakeholders require." },
+];
+
+const acronymsData = [
+  { abbr: "AI",    full: "Artificial Intelligence" },
+  { abbr: "ML",    full: "Machine Learning" },
+  { abbr: "DL",    full: "Deep Learning" },
+  { abbr: "LLM",   full: "Large Language Model" },
+  { abbr: "SLM",   full: "Small Language Model" },
+  { abbr: "NLP",   full: "Natural Language Processing" },
+  { abbr: "GenAI", full: "Generative Artificial Intelligence" },
+  { abbr: "XAI",   full: "Explainable AI" },
+  { abbr: "ETL",   full: "Extract, Transform, Load" },
+  { abbr: "CDI",   full: "Customer Data Integration" },
+  { abbr: "SSOT",  full: "Single Source of Truth" },
+  { abbr: "RAG",   full: "Retrieval-Augmented Generation" },
+  { abbr: "MCP",   full: "Model Context Protocol" },
+  { abbr: "A2A",   full: "Agent-to-Agent Protocol" },
+  { abbr: "ACP",   full: "Agentic Commerce Protocol" },
+  { abbr: "KG",    full: "Knowledge Graph" },
+  { abbr: "DQ",    full: "Data Quality" },
+];
+
+// ══ RENDER ═══════════════════════════════════════════════════════
+
+function makeTermCard(t, idx) {
+  return `<div class="term-card" data-level="${t.level}" style="transition-delay:${(idx%12)*35}ms" onclick="toggleTerm(this)">
+    <div class="term-header">
+      <span class="term-dot"></span>
+      <div class="term-name">${t.term}</div>
+      <span class="term-badge badge-${t.level}">${t.level}</span>
+      <span class="expand-arrow">▼</span>
+    </div>
+    <div class="term-preview">${t.def}</div>
+    <div class="term-expand"><p>${t.def}</p></div>
+  </div>`;
+}
+
+document.getElementById('ai-terms-grid').innerHTML = aiTermsData.map(makeTermCard).join('');
+document.getElementById('mdm-terms-grid').innerHTML = mdmTermsData.map(makeTermCard).join('');
+
+document.getElementById('misc-grid').innerHTML = misconceptionsData.map((m,i) =>
+  `<div class="misc-card" style="transition-delay:${i*80}ms" onclick="flipCard(this)">
+    <div class="misc-myth">
+      <div class="myth-icon">✕</div>
+      <div><div class="myth-label">Common Myth</div><div class="myth-text">${m.myth}</div></div>
+    </div>
+    <div class="misc-reality">
+      <div class="reality-label">✓ The Reality</div>
+      <div class="reality-text">${m.reality}</div>
+    </div>
+  </div>`
+).join('');
+
+document.getElementById('pitfall-list').innerHTML = pitfallsData.map((p,i) =>
+  `<div class="pitfall-item" style="transition-delay:${i*70}ms" onclick="togglePitfall(this)">
+    <div class="pitfall-header">
+      <div class="pitfall-num">${i+1}</div>
+      <div class="pitfall-name">${p.name}</div>
+      <div class="pitfall-toggle">+</div>
+    </div>
+    <div class="pitfall-body">
+      <div class="pitfall-row">
+        <div class="pitfall-hurt"><div class="col-label hurt-label">🚩 Why it hurts AI</div>${p.hurt}</div>
+        <div class="pitfall-fix"><div class="col-label fix-label">✓ MDM Fix</div>${p.fix}</div>
+      </div>
+    </div>
+  </div>`
+).join('');
+
+document.getElementById('practices-grid').innerHTML = practicesData.map((p,i) =>
+  `<div class="practice-card" style="transition-delay:${i*70}ms">
+    <div class="practice-num">0${i+1}</div>
+    <div class="practice-title">${p.title}</div>
+    <div class="practice-text">${p.text}</div>
+  </div>`
+).join('');
+
+document.getElementById('acronym-grid').innerHTML = acronymsData.map((a,i) =>
+  `<div class="acronym-card" data-abbr="${a.abbr.toLowerCase()}" data-full="${a.full.toLowerCase()}" style="transition-delay:${i*40}ms">
+    <div class="acr-abbr">${a.abbr}</div>
+    <div class="acr-full">${a.full}</div>
+  </div>`
+).join('');
+
+// ══ INTERACTIONS ══════════════════════════════════════════════════
+
+function toggleTerm(el) {
+  const isOpen = el.classList.contains('expanded');
+  document.querySelectorAll('.term-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!isOpen) el.classList.add('expanded');
+}
+function flipCard(el) { el.classList.toggle('flipped'); }
+function togglePitfall(el) { el.classList.toggle('open'); }
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const gridId = this.dataset.target;
+    const filter = this.dataset.filter;
+    const grid = document.getElementById(gridId);
+    grid.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    // siblings
+    this.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    grid.querySelectorAll('.term-card').forEach(card => {
+      if (filter === 'all' || card.dataset.level === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// Search
+document.querySelectorAll('[data-search]').forEach(input => {
+  input.addEventListener('input', function() {
+    const gridId = this.dataset.search;
+    const val = this.value.toLowerCase();
+    document.getElementById(gridId).querySelectorAll('.term-card').forEach(card => {
+      const text = card.querySelector('.term-name').textContent.toLowerCase() +
+                   card.querySelector('.term-expand').textContent.toLowerCase();
+      card.classList.toggle('hidden', val && !text.includes(val));
+    });
+  });
+});
+
+// Acronym search
+document.getElementById('acronymSearch').addEventListener('input', function() {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll('.acronym-card').forEach(card => {
+    const match = card.dataset.abbr.includes(val) || card.dataset.full.includes(val);
+    card.classList.toggle('hidden', val && !match);
+  });
+});
+
+// ══ SCROLL EFFECTS ════════════════════════════════════════════════
+
+const nav = document.getElementById('stickyNav');
+const progress = document.getElementById('progress');
+const backTop = document.getElementById('backTop');
+const sections = document.querySelectorAll('[id]');
+
+function onScroll() {
+  const st = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (st / docH * 100) + '%';
+  nav.classList.toggle('visible', st > 400);
+  backTop.classList.toggle('visible', st > 600);
+
+  // Active nav
+  let current = '';
+  sections.forEach(sec => {
+    if (sec.offsetTop - 120 <= st) current = sec.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// ══ INTERSECTION OBSERVER ════════════════════════════════════════
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.term-card, .misc-card, .pitfall-item, .practice-card, .acronym-card, .conn-item, .stack-layer').forEach(el => {
+  observer.observe(el);
+});
+
+// ══ COUNTER ANIMATION ════════════════════════════════════════════
+
+function animateCounter(el, target) {
+  let current = 0;
+  const inc = Math.max(1, Math.ceil(target / 30));
+  const timer = setInterval(() => {
+    current = Math.min(current + inc, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 40);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target));
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) statsObserver.observe(statsEl);
+
+</script>
+</body>
+</html>
